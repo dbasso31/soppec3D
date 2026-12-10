@@ -9,76 +9,62 @@
   :root{--c:#ff5a00}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;overflow:hidden;background:#000;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
-  #bg{position:fixed;inset:0;background:
-      radial-gradient(70% 55% at 50% 62%,rgba(150,150,150,.30),transparent 70%),
-      linear-gradient(180deg,#000 0%,#030303 22%,#1b1b1b 52%,#4a4a4a 84%,#5f5f5f 100%)}
-  #glow{position:fixed;left:50%;bottom:-14vh;width:80vw;height:34vh;transform:translateX(-50%);
-      background:radial-gradient(ellipse at 50% 50%,var(--c) 0%,transparent 68%);opacity:.38;filter:blur(40px);pointer-events:none}
+  #bg{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,#0c0c0e 0%,#131315 18%,#242425 48%,#404041 74%,#626262 100%)}
+  #bg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #bg::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
   #gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
   #gl.drag{cursor:grabbing}
 
-  /* HUD */
-  .corner{position:fixed;width:12px;height:12px;border:0 solid rgba(255,255,255,.35);pointer-events:none}
-  .corner.tl{top:5.5vh;left:4vw;border-top-width:1px;border-left-width:1px}
-  .corner.tr{top:5.5vh;right:4vw;border-top-width:1px;border-right-width:1px}
-  .corner.bl{bottom:5vh;left:4vw;border-bottom-width:1px;border-left-width:1px}
-  .corner.br{bottom:5vh;right:4vw;border-bottom-width:1px;border-right-width:1px}
-
-  .logo{position:fixed;top:2.2vh;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:3;gap:2px}
-  .logo .mark{display:flex;align-items:center;gap:8px;font:900 italic clamp(18px,3.3vh,30px)/1 "Arial Black",Arial,sans-serif;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.8)}
-  .logo .mark i{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;background:#fff;color:#111;font-style:italic;font-size:.9em}
-  .logo small{font:600 clamp(7px,1.1vh,10px)/1 Helvetica,Arial,sans-serif;letter-spacing:.42em;color:#ddd;text-indent:.42em}
-
-  .counter{position:fixed;left:4vw;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:500 11px/1 "SF Mono",Menlo,monospace;letter-spacing:.35em;color:rgba(255,255,255,.55);pointer-events:none}
-  .counter b{color:#fff;font-weight:600}
-  .counter.right{left:auto;right:4vw}
-
-  .arrow{position:fixed;top:50%;width:54px;height:54px;margin-top:-27px;border:0;background:none;color:#fff;cursor:pointer;z-index:4;display:grid;place-items:center;opacity:.8;transition:opacity .2s,transform .25s}
-  .arrow:hover{opacity:1}
-  .arrow.prev{left:calc(50% - 15.5vh - 70px)}
-  .arrow.next{left:calc(50% + 15.5vh + 16px)}
-  .arrow.prev:hover{transform:translateX(-4px)} .arrow.next:hover{transform:translateX(4px)}
-  .arrow svg{width:24px;height:30px;overflow:visible}
-  .arrow circle{fill:#fff}
-
-  .title-wrap{position:fixed;left:50%;bottom:7vh;transform:translateX(-50%);z-index:3;pointer-events:none;
-      width:min(60vw,360px);height:calc(clamp(24px,5.1vh,46px)*1.9);overflow:hidden;display:flex;align-items:center;justify-content:center}
-  .tin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      font:900 italic clamp(24px,5.1vh,46px)/.92 "Arial Black","Helvetica Neue",Arial,sans-serif;text-transform:uppercase;text-align:center;letter-spacing:-.01em;
-      transform:skewX(-6deg);text-shadow:0 2px 16px rgba(0,0,0,.6)}
-  .tin span{display:block}
-  .tin.in{animation:rise .75s cubic-bezier(.16,.9,.2,1) both}
-  .tin.in.rev{animation-name:fall}
-  .tin.out{animation:out .45s cubic-bezier(.5,0,.8,.3) both}
-  .tin.out.rev{animation-name:outrev}
-  @keyframes rise{from{transform:skewX(-6deg) translateY(105%)}to{transform:skewX(-6deg) translateY(0)}}
-  @keyframes fall{from{transform:skewX(-6deg) translateY(-105%)}to{transform:skewX(-6deg) translateY(0)}}
-  @keyframes out{to{transform:skewX(-6deg) translateY(-105%)}}
-  @keyframes outrev{to{transform:skewX(-6deg) translateY(105%)}}
-
-  .slider{position:fixed;left:50%;bottom:6.6vh;transform:translateX(-50%);width:min(52vw,380px);height:26px;z-index:4;cursor:pointer}
-  .slider .line{position:absolute;left:0;right:0;top:12px;height:2px;border-radius:2px;background:linear-gradient(90deg,#6f7cf0,#c06ad8,#ff6fa8,#ffd060,#7be08c,#5fd0ff);opacity:.9}
-  .slider .dot{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 18px var(--c);transition:left .6s cubic-bezier(.2,.8,.2,1),background .5s}
-  .hint{position:fixed;left:50%;bottom:2.6vh;transform:translateX(-50%);font:500 10px/1 Helvetica,Arial,sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.5);text-transform:uppercase;pointer-events:none;white-space:nowrap}
+  /* HUD (mockup) — --u keeps the layout proportional on short screens */
+  :root{--u:min(1px,calc(100vh / 877))}
+  .hud{position:fixed;z-index:4}
+  .head{left:36px;top:calc(62 * var(--u));pointer-events:none}
+  .kicker{font:600 calc(13 * var(--u))/1.4 "SF Mono",Menlo,ui-monospace,monospace;color:#d9a8f0}
+  h1{font-size:calc(64 * var(--u));line-height:1.1;font-weight:700;letter-spacing:-.025em;margin-top:calc(6 * var(--u))}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;border:1px solid rgba(255,255,255,.32);border-radius:8px;background:transparent;color:#fff;
+      font:600 max(12px,calc(13 * var(--u)))/1 "Helvetica Neue",Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+  .btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.7)}
+  .explore{right:34px;top:calc(94 * var(--u));width:196px;height:calc(60 * var(--u));min-height:42px}
+  .product{left:50%;bottom:calc(90 * var(--u));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;width:max-content;max-width:calc(100vw - 32px);pointer-events:none}
+  .product h2{font-size:max(17px,calc(24 * var(--u)));line-height:1.25;letter-spacing:-.015em}
+  .product p{font-size:max(12px,calc(14 * var(--u)));margin-top:calc(8 * var(--u));color:#eee}
+  .product .btn{pointer-events:auto;width:124px;height:calc(52 * var(--u));min-height:40px;margin-top:calc(12 * var(--u))}
+  .next-up{right:10.9vw;bottom:calc(150 * var(--u));text-align:right;pointer-events:none;font-size:max(12px,calc(14 * var(--u)));line-height:1.5}
+  .next-up small{display:block;font-size:max(10px,calc(11 * var(--u)));color:#aaa}
+  .pager{right:10.9vw;bottom:calc(88 * var(--u));display:flex;align-items:center;gap:15px;font-size:12px;color:#ddd}
+  .pager .btn{width:42px;height:40px;font-size:15px}
+  .prev{left:calc(10.9vw + 8px);bottom:calc(88 * var(--u));width:40px;height:40px;border:0;background:none;color:#fff;opacity:.35;font-size:15px;cursor:pointer;transition:opacity .2s}
+  .prev:hover{opacity:1}
+  @media (max-width:900px){
+    .next-up{display:none}
+    .head{left:16px} .explore{right:16px;top:auto;bottom:calc(100vh - 62 * var(--u) + 8px);height:36px;min-height:0;width:180px}
+    .prev{left:12px;bottom:24px} .pager{right:16px;bottom:24px} .product{bottom:76px}
+  }
   .intro{position:fixed;inset:0;background:#000;z-index:9;display:grid;place-items:center;transition:opacity 1s .2s;pointer-events:none}
   .intro.off{opacity:0}
   .intro span{font:700 11px "SF Mono",Menlo,monospace;letter-spacing:.4em;color:#888}
 </style>
 </head>
 <body>
-<div id="bg"></div>
-<div id="glow"></div>
+<div id="bg" aria-hidden="true"><svg viewBox="0 0 1278 877" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="blob" x1="0" y1="0" x2="0" y2="877" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset=".4" stop-color="#000" stop-opacity=".38"/><stop offset=".75" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="#000" fill-opacity=".24" d="M0 0H540C500 40 476 90 477 145C480 270 570 390 700 500C860 630 1020 720 1072 877H385C340 800 250 740 150 668C90 625 40 580 0 530Z"/>
+  <path fill="url(#blob)" d="M540 0H1035C1140 60 1225 170 1278 290V640C1100 640 850 560 700 470C560 385 478 270 477 145C477 90 500 40 540 0Z"/>
+</svg></div>
 <canvas id="gl"></canvas>
 
-<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+<header class="hud head"><div class="kicker">Selection de produits</div><h1>Fluo TP</h1></header>
+<a class="hud btn explore" href="#">Explorer les produits <span>→</span></a>
+<div class="hud product"><h2>Traceurs de chantier fluorescent FLUO TP</h2><p>Le traceur iconique de Soppec</p><a class="btn" href="#">Voir les détails</a></div>
+<div class="hud next-up"><small>à suivre :</small>Peinture de traçage<br>pour gazon</div>
+<button class="hud prev" id="prev" aria-label="Précédent">←</button>
+<div class="hud pager"><span>1/4</span><button class="btn" id="next" aria-label="Suivant">→</button></div>
 
-<div class="counter" id="counter"></div>
-<div class="counter right">FLUO TP — 500 ML — 12 MOIS</div>
-
-<button class="arrow prev" id="prev" aria-label="Précédent"><svg viewBox="0 0 24 30"><circle cx="16" cy="3" r="1.4"/><circle cx="11" cy="9" r="1.4"/><circle cx="6" cy="15" r="1.8"/><circle cx="11" cy="21" r="1.4"/><circle cx="16" cy="27" r="1.4"/></svg></button>
-<button class="arrow next" id="next" aria-label="Suivant"><svg viewBox="0 0 24 30"><circle cx="8" cy="3" r="1.4"/><circle cx="13" cy="9" r="1.4"/><circle cx="18" cy="15" r="1.8"/><circle cx="13" cy="21" r="1.4"/><circle cx="8" cy="27" r="1.4"/></svg></button>
-
-<div class="title-wrap" id="title"></div>
 <div class="intro" id="intro"><span>SOPPEC</span></div>
 
 <script src="three.min.js"></script>
@@ -268,7 +254,7 @@ function setBright(can, b){
 }
 
 /* ---------- Ring of cans ---------- */
-const ring = new THREE.Group(); ring.rotation.z = .07; scene.add(ring);
+const ring = new THREE.Group(); ring.rotation.z = .07; ring.position.y = .23; scene.add(ring);
 const cans = COLORS.map((c,i) => {
   const can = buildCan(c.hex);
   const pivot = new THREE.Group(), spin = new THREE.Group(), pos = new THREE.Group();
@@ -302,19 +288,10 @@ function layout(time){
 }
 
 /* ---------- UI ---------- */
-const $title = document.getElementById('title'), $counter = document.getElementById('counter');
 let titleDir = 1;
 function updateUI(idx){
   const c = COLORS[idx];
-  const old = $title.querySelector('.tin:not(.out)');
-  const el = document.createElement('div'); el.className = 'tin in' + (titleDir<0?' rev':'');
-  el.innerHTML = `<span>${c.a}</span><span>${c.b}</span>`;
-  if (old){ old.className = 'tin out' + (titleDir<0?' rev':''); setTimeout(()=>old.remove(),500); }
-  $title.appendChild(el);
-  $counter.innerHTML = `<b>${String(idx+1).padStart(2,'0')}</b> / ${String(N).padStart(2,'0')}`;
-  accentTarget.set(c.hex);
-  // lighten very dark accents so the glow stays visible
-  if (c.hex === '#1a1a1d') accentTarget.set('#8a8a96');
+  accentTarget.set(c.hex === '#1a1a1d' ? '#8a8a96' : c.hex);
 }
 function go(delta){ titleDir = delta>0?1:-1; target = Math.round(target) + delta; }
 document.getElementById('next').onclick = () => go(1);
@@ -322,6 +299,8 @@ document.getElementById('prev').onclick = () => go(-1);
 addEventListener('keydown', e => { if (e.key==='ArrowRight'||e.key==='ArrowDown') go(1); if (e.key==='ArrowLeft'||e.key==='ArrowUp') go(-1); });
 let wheelLock = 0;
 addEventListener('wheel', e => { const now = performance.now(); if (now < wheelLock) return; const d = Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY; if (Math.abs(d)<8) return; go(d>0?1:-1); wheelLock = now + 480; }, {passive:true});
+document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
 /* drag / swipe + click on a can */
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 let drag = null, vel = 0, mx = 0, my = 0;
@@ -369,9 +348,7 @@ function frame(now){
   // lights follow the active colour
   accentCol.lerp(accentTarget, 1-Math.exp(-dt*5));
   accent.color.copy(accentCol);
-  const css = '#' + accentCol.getHexString();
-  document.documentElement.style.setProperty('--c', css);
-  // parallax
+    // parallax
   camera.position.x += (mx*.7 - camera.position.x)*.05;
   camera.position.y += (-my*.4 - camera.position.y)*.05;
   camera.lookAt(0,0,0);
